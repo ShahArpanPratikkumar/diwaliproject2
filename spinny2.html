@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Used Car — Maruti Suzuki Swift VXi AMT (2019)</title>
+  <style>
+    :root{--accent:#0f6;--muted:#6b7280;--bg:#f7fafc;--card:#ffffff;--glass:rgba(255,255,255,0.6)}
+    *{box-sizing:border-box}
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:var(--bg); color:#111}
+    .container{max-width:1100px;margin:28px auto;padding:18px}
+
+    header{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+    .logo{font-weight:700;color:#111}
+    .breadcrumbs{color:var(--muted); font-size:14px}
+
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+
+   
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 20px rgba(2,6,23,0.06)}
+
+    .gallery{border-radius:8px;overflow:hidden}
+    .gallery .main{width:100%;height:320px;background:#e6eef3;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted)}
+    .thumbs{display:flex;gap:8px;margin-top:10px}
+    .thumb{width:64px;height:48px;border-radius:6px;overflow:hidden;background:#f3f7fb;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);cursor:pointer;border:2px solid transparent}
+    .thumb.active{border-color:rgba(15,102,204,0.12)}
+
+    .title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    h1{font-size:20px;margin:0}
+    .price{font-size:22px;font-weight:700;color:#0a7a3b}
+    .meta{color:var(--muted);font-size:14px;margin-top:6px}
+
+    .specs{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+    .spec{background:var(--bg);padding:8px 10px;border-radius:8px;font-size:13px;color:#111}
+
+    .features{margin-top:16px}
+    .features ul{margin:8px 0 0 18px;color:var(--muted)}
+
+  
+    .seller{position:sticky;top:24px}
+    .price-box{background:linear-gradient(180deg,#ffffff,#f8fffb);padding:16px;border-radius:12px;border:1px solid rgba(2,6,23,0.04)}
+    .price-big{font-size:28px;font-weight:800;color:#0f6a3c}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600;cursor:pointer}
+    .btn.primary{background:#0b74ff;color:white}
+    .btn.ghost{background:transparent;border:1px solid #d1d5db;color:#111}
+    .info-row{display:flex;justify-content:space-between;margin-top:8px;color:var(--muted);font-size:14px}
+
+   
+    .section{margin-top:18px}
+    .section h3{margin:0 0 8px 0;font-size:16px}
+    .table{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .table .row{background:var(--bg);padding:10px;border-radius:8px;font-size:14px}
+
+    footer{margin-top:26px;
+        background-color:var(--muted);font-size:13px;text-align:center}
+
+ 
+    @media (max-width:900px){.grid{grid-template-columns:1fr}.seller{position:relative;top:auto}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">Spinny — used cars</div>
+      <div class="breadcrumbs">Ahmedabad / Maruti Suzuki / Swift</div>
+    </header>
+
+    <div class="grid">
+      <main>
+        <div class="card">
+          <div class="title-row">
+            <div>
+              <h1>Maruti Suzuki Swift VXi AMT — Vaishno Devi (2019)</h1>
+              <div class="meta">Petrol • 39,000 km • Automatic • White • Registered 2019</div>
+            </div>
+            <div class="price">₹4,25,000</div>
+          </div>
+
+          <div style="margin-top:14px" class="gallery">
+            <div class="main" >
+                <img src="https://mda.spinny.com/sp-file-system/public/2025-09-18/237939ed1fe843278832463b40f025d4/raw/file.JPG?q=85 " height="500px">
+            </div>
+            <div class="thumbs" id="thumbs">
+              <div class="thumb active" data-src="Image 1">Img 1</div>
+              <div class="thumb" data-src="Image 2">Img 2</div>
+              <div class="thumb" data-src="Image 3">Img 3</div>
+              <div class="thumb" data-src="Image 4">Img 4</div>
+            </div>
+          </div>
+
+          <div class="specs">
+            <div class="spec">Owner: 1</div>
+            <div class="spec">Fuel: Petrol</div>
+            <div class="spec">Transmission: AMT</div>
+            <div class="spec">Insurance: Valid</div>
+          </div>
+
+          <div class="features section">
+            <h3>Key highlights</h3>
+            <ul>
+              <li>Well-maintained, single-owner vehicle</li>
+              <li>Regular service history available</li>
+              <li>Good tyre condition</li>
+            </ul>
+          </div>
+
+          <div class="section">
+            <h3>Vehicle details</h3>
+            <div class="table">
+              <div class="row"><strong>Make</strong><br>Maruti Suzuki</div>
+              <div class="row"><strong>Model</strong><br>Swift</div>
+              <div class="row"><strong>Variant</strong><br>VXi AMT</div>
+              <div class="row"><strong>Year</strong><br>2019</div>
+              <div class="row"><strong>Kms driven</strong><br>39,000 km</div>
+              <div class="row"><strong>Fuel Type</strong><br>Petrol</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="card section">
+          <h3>Seller notes</h3>
+          <p style="color:var(--muted);margin:6px 0 0 0;">This car is available at our Ahmedabad hub. Comes with Spinny Assured quality checks and 199-point inspection.</p>
+        </div>
+      </main>
+
+      <aside class="seller">
+        <div class="price-box card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-size:13px;color:var(--muted);">Best Price</div>
+              <div class="price-big">₹4,25,000</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:12px;color:var(--muted)">Ahmedabad</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:6px">Available now</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <a class="btn primary" href="#">Book Test Drive</a>
+            <a class="btn ghost" href="#">Call Seller</a>
+          </div>
+
+          <div class="info-row">
+            <div>
+              <div style="font-size:12px;color:var(--muted)">Kilometres</div>
+              <div style="font-weight:700">39,000 km</div>
+            </div>
+            <div>
+              <div style="font-size:12px;color:var(--muted)">Fuel</div>
+              <div style="font-weight:700">Petrol</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h3 style="margin-bottom:8px">Inspection</h3>
+          <div style="color:var(--muted);font-size:14px">199-point check • Warranty options • Free RC transfer assistance</div>
+        </div>
+
+      </aside>
+    </div>
+
+    <footer>Spinny @ 2025</footer>
+  </div>
+
+  
+</body>
+</html>

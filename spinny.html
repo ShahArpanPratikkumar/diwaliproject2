@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Used Cars — Ahmedabad</title>  
+  <style>
+   
+    :root{
+      --bg:#f6f7f9;
+      --card:#ffffff;
+      --accent:#0b66ff;
+      --muted:#6b7280;
+      --shell: #111827;
+      --gap: 16px;
+      --radius: 12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--shell);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.35;
+      font-size:15px;
+    }
+
+   
+    .page {
+      max-width:1200px;
+      margin:28px auto;
+      padding:20px;
+      display:grid;
+      grid-template-columns: 280px 1fr;
+      gap:24px;
+      align-items:start;
+    }
+
+    header.site-header{
+      grid-column:1 / -1;
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:6px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo {
+      width:44px;
+      height:44px;
+      border-radius:8px;
+      background:linear-gradient(135deg,#0b66ff,#00b4ff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size:18px;
+      box-shadow:0 6px 18px rgba(11,102,255,0.15);
+    }
+    .title{
+      font-size:18px;
+      font-weight:600;
+      letter-spacing:0.2px;
+    }
+    .subtitle{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    aside.filters {
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.95));
+      border-radius: var(--radius);
+      padding:16px;
+      box-shadow:0 6px 18px rgba(16,24,40,0.04);
+      position:sticky;
+      top:20px;
+      height:fit-content;
+    }
+
+    .filters h4 {
+      margin:0 0 10px 0;
+      font-size:14px
+    }
+    .filter-group{
+      margin-bottom:14px
+    }
+    .range {
+      display:flex;
+      gap:8px;
+      align-items:center;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .checkbox-list{
+      display:flex;
+      flex-direction:column;
+      gap:8px
+    }
+
+    .checkbox-list label{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      font-size:14px;
+      color:#111827;
+    }
+    .btn-apply{
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:10px;
+      background:var(--accent);
+      color:#fff;
+      font-weight:600;
+      border:0;
+      cursor:pointer;
+      margin-top:6px;
+    }
+
+   
+    .toolbar {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:12px;
+      grid-column:2 / 3;
+    }
+    .results-count{
+      color:var(--muted);
+      font-size:13px}
+    .sort-select{
+      padding:8px 12px;
+      border-radius:10px;
+      border:1px solid #e6e9ef;
+      background:white;
+    }
+
+    
+    .list-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap:16px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: 0 6px 18px rgba(16,24,40,0.05);
+      display:flex;
+      flex-direction:column;
+      min-height:220px;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{ transform: translateY(-6px);
+       box-shadow:0 18px 50px rgba(16,24,40,0.08);}
+
+    .card-media{
+      aspect-ratio: 16/10;
+      background:#eef2ff;
+      display:block;
+      width:100%;
+      position:relative;
+    }
+    .card-media img{ width:100%; 
+      height:100%;
+       object-fit:cover; 
+       display:block; 
+      }
+
+    .card-body{
+      padding:12px 14px;
+      display:flex;
+      gap:10px;
+      flex-direction:column;
+      flex:1;
+    }
+    .car-title{
+      display:flex;
+      justify-content:space-between;
+      gap:8px;
+      align-items:baseline;
+    }
+    .car-title h3{
+      margin:0;font-size:15px;font-weight:700;
+    }
+    .price{
+      font-weight:700;
+      color:var(--accent);
+      font-size:15px;
+    }
+    .meta{
+      color:var(--muted);
+      font-size:13px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:6px;
+    }
+    .card-footer{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:space-between;
+      margin-top:8px;
+    }
+    .badge{
+      background:#eef2f5;
+      color:#0a6b4f;
+      padding:6px 8px;border-radius:8px;font-size:13px;font-weight:600;
+    }
+    .actions{display:flex;gap:8px}
+    .btn-ghost{
+      padding:8px 10px;border-radius:10px;border:1px solid #e6e9ef;background:white;font-weight:600;cursor:pointer;
+    }
+    .btn-primary{
+      background:var(--accent);color:white;padding:8px 10px;border-radius:10px;border:0;font-weight:700;cursor:pointer;
+    }
+
+   
+    .empty{
+      padding:40px;border-radius:12px;text-align:center;color:var(--muted);
+      background:linear-gradient(180deg,#fff,#fbfdff);
+    }
+
+    @media (max-width:980px){
+      .page{grid-template-columns: 1fr; padding:12px;}
+      aside.filters{position:relative; top:0; order:2}
+      .toolbar{flex-direction:column; align-items:flex-start; gap:8px}
+    }
+
+     footer{max-width:1200px;margin:28px auto 40px;padding:18px 20px;color: #111827;font-size:14px;}
+  </style>
+</head>
+<body>
+
+  <div class="page">
+
+    
+    <header class="site-header">
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <div class="title">Used Cars — Ahmedabad</div>
+          <div class="subtitle">Showing popular makes & models near you</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="results-count">599 cars • from ₹1.86 Lakh</div>
+        <button class="btn-apply" onclick="alert('Filter applied (demo)')">Quick Finance</button>
+      </div>
+    </header>
+
+    
+    <aside class="filters" aria-label="Filters">
+      <h4>Filters</h4>
+
+      <div class="filter-group">
+        <div style="font-weight:600;margin-bottom:8px">Price</div>
+        <div class="range">
+          <input type="number" placeholder="Min" style="flex:1;padding:8px;border-radius:8px;border:1px solid #e6e9ef">
+          <input type="number" placeholder="Max" style="flex:1;padding:8px;border-radius:8px;border:1px solid #e6e9ef">
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div style="font-weight:600;margin-bottom:8px">Make</div>
+        <div class="checkbox-list">
+          <label><input type="checkbox"> Maruti Suzuki</label>
+          <label><input type="checkbox"> Hyundai</label>
+          <label><input type="checkbox"> Tata</label>
+          <label><input type="checkbox"> Honda</label>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div style="font-weight:600;margin-bottom:8px">Fuel</div>
+        <div class="checkbox-list">
+          <label><input type="checkbox"> Petrol</label>
+          <label><input type="checkbox"> Diesel</label>
+          <label><input type="checkbox"> CNG</label>
+          <label><input type="checkbox"> Electric</label>
+        </div>
+      </div>
+
+      <button class="btn-apply" style="width:100%">Apply Filters</button>
+    </aside>
+
+   
+    <main>
+      <div class="toolbar">
+        <div class="results-count">Showing 1–24 of 599 results</div>
+        <div>
+          <select class="sort-select">
+            <option>Sort: Relevance</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Newest arrivals</option>
+          </select>
+        </div>
+      </div>
+
+      <section class="list-grid" id="listGrid">
+
+       
+        <article class="card">
+          <div class="card-media">
+            <img src="https://www.varunmaruti.com/uploads/products/colors/new-swift-splendid-silver.png" alt="Maruti Swift 2018">
+          </div>
+          <div class="card-body">
+            <div class="car-title">
+              <h3>Maruti Suzuki Swift • 2018</h3>
+              <div class="price">₹4.35 L</div>
+            </div>
+
+            <div class="meta">
+              <div>Petrol</div>
+              <div>45,000 km</div>
+              <div>1 owner</div>
+            </div>
+
+            <div class="card-footer">
+              <div class="badge">Spinny Assured</div>
+              <div class="actions">
+                <button class="btn-ghost" onclick="alert('Shortlist (demo)')">Shortlist</button>
+                <a href="spinny2.html"><button class="btn-primary" >View</button></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        
+        <article class="card">
+          <div class="card-media"><img src="data:image/jpeg;base64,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" alt="Hyundai i20 2019"></div>
+          <div class="card-body">
+            <div class="car-title"><h3>Hyundai i20 • 2019</h3><div class="price">₹5.10 L</div></div>
+            <div class="meta"><div>Petrol</div><div>60,000 km</div><div>2 owners</div></div>
+            <div class="card-footer"><div class="badge">Certified</div><div class="actions"><a href="spinny3.html"><button class="btn-ghost">Call</button><button class="btn-primary">View</button></a></div></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="https://stimg.cardekho.com/images/carexteriorimages/630x420/Tata/Nexon/9675/1756363921933/front-left-side-47.jpg?tr=w-360" alt="Tata Nexon 2020"></div>
+          <div class="card-body">
+            <div class="car-title"><h3>Tata Nexon • 2020</h3><div class="price">₹7.85 L</div></div>
+            <div class="meta"><div>Diesel</div><div>30,000 km</div><div>1 owner</div></div>
+            <div class="card-footer"><div class="badge">Warranty</div><div class="actions"><button class="btn-ghost">Shortlist</button><button class="btn-primary">View</button></div></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="https://mda.spinny.com/sp-file-system/public/2025-10-08/31b1901a4fda4172863bd718d47c22cf/raw/file.JPG?q=85" alt="Tata Nexon 2020"></div>
+          <div class="card-body">
+            <div class="car-title"><h3>Tata herrier • 2020</h3><div class="price">₹12.85 L</div></div>
+            <div class="meta"><div>Diesel</div><div>30,000 km</div><div>1 owner</div></div>
+            <div class="card-footer"><div class="badge">Warranty</div><div class="actions"><button class="btn-ghost">Shortlist</button><button class="btn-primary">View</button></div></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="data:image/jpeg;base64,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" alt="Tata Nexon 2020"></div>
+          <div class="card-body">
+            <div class="car-title"><h3>Tata safari • 2020</h3><div class="price">₹15.85 L</div></div>
+            <div class="meta"><div>Diesel</div><div>30,000 km</div><div>1 owner</div></div>
+            <div class="card-footer"><div class="badge">Warranty</div><div class="actions"><button class="btn-ghost">Shortlist</button><button class="btn-primary">View</button></div></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="https://mda.spinny.com/sp-file-system/public/2025-06-28/4f85cbbfec554f04a7635beb2c075fb9/raw/file.JPG?q=85" alt="Tata Nexon 2020"></div>
+          <div class="card-body">
+            <div class="car-title"><h3>Maruti Suzuki Brezza • 2021</h3><div class="price">₹9.85 L</div></div>
+            <div class="meta"><div>Diesel</div><div>35,000 km</div><div>1 owner</div></div>
+            <div class="card-footer"><div class="badge">Warranty</div><div class="actions"><button class="btn-ghost">Shortlist</button><button class="btn-primary">View</button></div></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="https://mda.spinny.com/sp-file-system/public/2025-07-31/524d3483901c465fac5280aff9e4b7ef/raw/file.JPG?q=85" alt="Tata Nexon 2020"></div>
+          <div class="card-body">
+            <div class="car-title"><h3>Hyundai Creta SX OPT Turbo DCT Petrol • 2022</h3><div class="price">₹11.85 L</div></div>
+            <div class="meta"><div>Diesel</div><div>41,000 km</div><div>1 owner</div></div>
+            <div class="card-footer"><div class="badge">Warranty</div><div class="actions"><button class="btn-ghost">Shortlist</button><button class="btn-primary">View</button></div></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="https://mda.spinny.com/sp-file-system/public/2025-07-25/787f302d396e4bb1bfa58179cb56b6a5/raw/file.JPG?q=85" alt="Tata Nexon 2020"></div>
+          <div class="card-body">
+            <div class="car-title"><h3>Maruti Suzuki Grand Vitara • 2023</h3><div class="price">₹12.85 L</div></div>
+            <div class="meta"><div>Diesel</div><div>45,000 km</div><div>1 owner</div></div>
+            <div class="card-footer"><div class="badge">Warranty</div><div class="actions"><button class="btn-ghost">Shortlist</button><button class="btn-primary">View</button></div></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="https://mda.spinny.com/sp-file-system/public/2025-10-08/1b2183457b84456b84a6edd3fad01058/raw/file.JPG?q=85" alt="Tata Nexon 2020"></div>
+          <div class="card-body">
+            <div class="car-title"><h3>Kia Seltos HTX IVT 1.5 • 2020</h3><div class="price">₹8.85 L</div></div>
+            <div class="meta"><div>Diesel</div><div>60,000 km</div><div>1 owner</div></div>
+            <div class="card-footer"><div class="badge">Warranty</div><div class="actions"><button class="btn-ghost">Shortlist</button><button class="btn-primary">View</button></div></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="https://mda.spinny.com/sp-file-system/public/2025-10-09/7c22b7ce3b9f4df5ba41298a5ba0c992/raw/file.JPG?q=85" alt="Tata Nexon 2020"></div>
+          <div class="card-body">
+            <div class="car-title"><h3> BMW 3 Series Gran Limousine 320Ld Luxury Line • 2020</h3><div class="price">₹43.85 L</div></div>
+            <div class="meta"><div>Diesel</div><div>36,000 km</div><div>1 owner</div></div>
+            <div class="card-footer"><div class="badge">Warranty</div><div class="actions"><button class="btn-ghost">Shortlist</button><button class="btn-primary">View</button></div></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="https://mda.spinny.com/sp-file-system/public/2025-08-08/cd78ae0157d94f06aec99b09cfdc54fb/raw/file.JPG?q=85" alt="Tata Nexon 2020"></div>
+          <div class="card-body">
+            <div class="car-title"><h3>Mini Countryman Cooper S • 2020</h3><div class="price">₹42.85 L</div></div>
+            <div class="meta"><div>Diesel</div><div>52,000 km</div><div>1 owner</div></div>
+            <div class="card-footer"><div class="badge">Warranty</div><div class="actions"><button class="btn-ghost">Shortlist</button><button class="btn-primary">View</button></div></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="https://mda.spinny.com/sp-file-system/public/2024-09-19/69c8db30db714558965d0e2a245ff2d2/raw/file.JPG?q=85" alt="Tata Nexon 2020"></div>
+          <div class="card-body">
+            <div class="car-title"><h3>Skoda Kushaq Style 1.5L TSI DSG • 2020</h3><div class="price">₹10.85 L</div></div>
+            <div class="meta"><div>Diesel</div><div>39,000 km</div><div>1 owner</div></div>
+            <div class="card-footer"><div class="badge">Warranty</div><div class="actions"><button class="btn-ghost">Shortlist</button><button class="btn-primary">View</button></div></div>
+          </div>
+        </article>
+
+        
+
+        
+      </section>
+
+      
+      <div id="emptyState" class="empty" style="display:none">
+        No cars found for your filters. Try widening your search.
+      </div>
+
+      <footer>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap">
+        <div>© 2025 Spinny — </div>
+        <div class="muted">Support • Terms • Privacy</div>
+      </div>
+    </footer>
+    </main>
+
+  </div>
+
+</body>
+</html>
+
+
+
+
+
