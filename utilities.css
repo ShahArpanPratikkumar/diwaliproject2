@@ -7,3 +7,4 @@
 :root { --brand-secondary: #333333; }
 .font-bold { font-weight: 700; }
 .flex { display: flex; }
+.flex-col { flex-direction: column; }
