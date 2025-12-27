@@ -4,3 +4,4 @@
 .pt-1 { padding-top: 0.25rem; }
 .text-center { text-align: center; }
 :root { --brand-primary: #ff4c4c; }
+:root { --brand-secondary: #333333; }
