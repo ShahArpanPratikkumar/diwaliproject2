@@ -6,3 +6,4 @@
 :root { --brand-primary: #ff4c4c; }
 :root { --brand-secondary: #333333; }
 .font-bold { font-weight: 700; }
+.flex { display: flex; }
