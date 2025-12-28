@@ -9,3 +9,4 @@
 .flex { display: flex; }
 .flex-col { flex-direction: column; }
 .grid { display: grid; }
+.hidden { display: none; }
