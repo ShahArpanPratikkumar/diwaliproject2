@@ -10,3 +10,4 @@
 .flex-col { flex-direction: column; }
 .grid { display: grid; }
 .hidden { display: none; }
+.rounded { border-radius: 4px; }
