@@ -17,3 +17,4 @@
 .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .img-fluid { max-width: 100%; height: auto; }
 :root { --z-modal: 1000; }
+.opacity-50 { opacity: 0.5; }
