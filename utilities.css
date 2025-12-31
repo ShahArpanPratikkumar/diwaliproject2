@@ -22,3 +22,4 @@
 .list-none { list-style-type: none; padding: 0; }
 .transition { transition: all 0.3s ease; }
 .scale-105:hover { transform: scale(1.05); }
+.visible { visibility: visible; }
