@@ -25,3 +25,4 @@
 .visible { visibility: visible; }
 .absolute { position: absolute; }
 .relative { position: relative; }
+.clearfix::after { content: ''; display: table; clear: both; }
