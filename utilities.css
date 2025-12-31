@@ -26,3 +26,4 @@
 .absolute { position: absolute; }
 .relative { position: relative; }
 .clearfix::after { content: ''; display: table; clear: both; }
+.input-basic { border: 1px solid #ccc; border-radius: 4px; padding: 8px; }
