@@ -24,3 +24,4 @@
 .scale-105:hover { transform: scale(1.05); }
 .visible { visibility: visible; }
 .absolute { position: absolute; }
+.relative { position: relative; }
